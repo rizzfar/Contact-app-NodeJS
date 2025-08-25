@@ -1,0 +1,41 @@
+<%- include('layouts/header.ejs') %>
+<html>
+  <body class="d-flex flex-column min-vh-100">
+    <%- include('layouts/nav.ejs') %>
+    <div class="container mt-5">
+      <h1 class="mb-4 text-center">Detail Kontak</h1>
+
+      <div class="row justify-content-center">
+        <div class="col-md-6">
+          <% if (targetContact) { %>
+            <div class="card shadow-lg">
+              <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><%= targetContact.nama %></h5>
+              </div>
+              <div class="card-body">
+                <p><strong>Nomor Handphone:</strong> <%= targetContact.noHP %></p>
+                <p><strong>Email:</strong> <%= targetContact.email %></p>
+              </div>
+              <div class="card-footer d-flex justify-content-between">
+                <a href="/contact" class="btn btn-secondary">Kembali ke Daftar</a>
+                <div>
+                  <a href="/contact/edit/<%= targetContact.id %>" class="btn btn-warning">Edit</a>
+                  <form action="/contact/delete/<%= targetContact.id %>" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus kontak ini?');">
+                    <button type="submit" class="btn btn-danger">Hapus</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          <% } else { %>
+            <div class="alert alert-danger text-center">
+              Kontak tidak ditemukan.
+            </div>
+            <div class="text-center">
+                 <a href="/contact" class="btn btn-secondary">Kembali ke Daftar</a>
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

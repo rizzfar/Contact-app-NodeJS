@@ -1,0 +1,26 @@
+<%- include('layouts/header.ejs') %>
+  <html>
+
+  <body class="d-flex flex-column min-vh-100">
+    <%- include('layouts/nav.ejs') %>
+
+      <form class="container mt-5" action="/contact/update" method="post">
+        <input type="hidden" name="id" value="<%= contact.id %>">
+        <div class="mb-3">
+          <label for="nama" class="form-label">Nama Kontak</label>
+          <input type="text" class="form-control" id="nama" name="nama" value="<%= contact.nama %>" required>
+        </div>
+         <div class="mb-3">
+          <label for="noHP" class="form-label">No Handhpone</label>
+          <input type="text" class="form-control" id="noHP" name="noHP" value="<%= contact.noHP %>" required>
+        </div>
+         <div class="mb-3">
+          <label for="email" class="form-label">Email address</label>
+          <input type="email" class="form-control" id="email" name="email" value="<%= contact.email %>" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Ubah Kontak</button>
+      </form>
+
+  </body>
+
+  </html>

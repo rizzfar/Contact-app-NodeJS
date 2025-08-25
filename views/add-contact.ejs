@@ -1,0 +1,25 @@
+<%- include('layouts/header.ejs') %>
+  <html>
+
+  <body class="d-flex flex-column min-vh-100">
+    <%- include('layouts/nav.ejs') %>
+
+      <form class="container mt-5" action="/contact" method="post">
+        <div class="mb-3">
+          <label for="nama" class="form-label">Nama Kontak</label>
+          <input type="text" class="form-control" id="nama" aria-describedby="emailHelp" placeholder="Masukkan Nama Kontak" name="nama">
+        </div>
+         <div class="mb-3">
+          <label for="noHP" class="form-label">No Handhpone</label>
+          <input type="text" class="form-control" id="noHP" aria-describedby="emailHelp" placeholder="Masukkan No Handphone" name="noHP">
+        </div>
+         <div class="mb-3">
+          <label for="email" class="form-label">Email address</label>
+          <input type="email" class="form-control" id="email" aria-describedby="emailHelp" placeholder="Masukkan Email Anda" name="email">
+        </div>
+        <button type="submit" class="btn btn-primary">Tambah Kontak</button>
+      </form>
+
+  </body>
+
+  </html>
